@@ -2,7 +2,8 @@ pub use ring360::*;
 
 /// Defines an aspect result
 /// All angle pairs have an aspect, but only some match the target within the specified orb (± tolerance)
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct AspectResult(pub f64, pub f64, pub f64, pub bool, pub f64);
 
 impl AspectResult {
@@ -54,7 +55,8 @@ impl AspectResult {
 
 /// Defines a target aspect with its orb (± tolerance). Used with the find_aspect() method defined in Aspect360
 /// All aspects are symmetrical e.g. 120º will also match 240º or -120º
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct AspectOrb(pub f64, pub f64);
 
 impl AspectOrb {
